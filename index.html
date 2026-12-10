@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Climat-X — Région de Kaolack</title>
+  <title>Climat-X — Plateforme climatique du Sénégal</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="lib/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/app.css?v=20261210climatx1">
@@ -22,13 +22,13 @@
       <div class="app-mark">CX</div>
       <div>
         <h1>Climat-X</h1>
-        <p>Plateforme climatique opérationnelle · Kaolack</p>
+        <p>Plateforme climatique nationale · Sénégal</p>
       </div>
     </div>
     <div class="app-header-meta">
       <div>
-        <span>Territoire</span>
-        <strong>Région de Kaolack</strong>
+        <span>Cadre national</span>
+        <strong>Sénégal</strong>
       </div>
       <div>
         <span>Période</span>
@@ -69,7 +69,7 @@
       <div class="filt">
         <label>Niveau</label>
         <select id="sel-level" onchange="onLevel()">
-          <option value="region" selected>Région de Kaolack (ensemble)</option>
+          <option value="region" selected>Région de Kaolack — démonstrateur actuel</option>
           <option value="dept">Département</option>
           <option value="com">Commune</option>
         </select>
@@ -134,7 +134,7 @@
       <div class="hdr-block">
         <div>
           <h2 id="title">Climat — Région de Kaolack</h2>
-          <p id="subtitle">Profil climatique territorial</p>
+          <p id="subtitle">Démonstrateur territorial du Sénégal · Profil climatique régional</p>
           <p id="view-purpose" class="view-purpose">Sélectionnez une vue dans le menu pour afficher les indicateurs.</p>
           <div class="period-banner" id="period-banner">
             <span class="pb-label">Période d’étude</span>
@@ -337,7 +337,7 @@
         <div class="card" style="margin-top:12px">
           <h3>Lecture cartographique</h3>
           <p class="narr">
-            Cette carte présente les communes de la région de Kaolack selon l’indicateur choisi.
+            Cette carte présente le démonstrateur actuel de Kaolack selon l’indicateur choisi. Climat-X est conçu pour être déployé sur l’ensemble des régions du Sénégal.
             Les classes de couleurs sont calculées sur la distribution des valeurs entre communes.
             Un clic sélectionne le territoire et permet d’en ouvrir le profil détaillé dans les autres vues.
           </p>
@@ -471,7 +471,7 @@
         <div class="card">
           <h3>Sources &amp; méthode</h3>
           <p class="narr" style="margin-bottom:12px">
-            Ce module présente le climat de la région de Kaolack à l’échelle régionale, départementale et communale.
+            Climat-X est une plateforme climatique nationale conçue pour couvrir l’ensemble du Sénégal. La région de Kaolack constitue actuellement le démonstrateur opérationnel, du niveau régional jusqu’au niveau communal.
             Les indicateurs (températures, pluies, extrêmes, carbone, rayonnement) sont calculés pour le territoire sélectionné
             et mis à jour selon les données disponibles sur la plateforme ARD.
           </p>

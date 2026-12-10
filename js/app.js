@@ -960,7 +960,7 @@
     },
     map: {
       title: 'Carte climatique',
-      purpose: 'Répartition communale des indicateurs (pluie, température, extrêmes) sur le territoire de Kaolack.',
+      purpose: 'Démonstrateur communal de Kaolack. Climat-X est conçu pour couvrir l’ensemble des territoires du Sénégal.'
       source: 'Données territoriales', sourceStyle: 'abc'
     },
     adapt: {

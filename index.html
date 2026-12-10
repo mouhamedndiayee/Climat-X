@@ -3,19 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard climatique — Région de Kaolack | ARD</title>
+  <title>Climat-X — Région de Kaolack</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="lib/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/app.css?v=20261210profile3">
+  <link rel="stylesheet" href="css/app.css?v=20261210climatx1">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect fill='%23267a47' width='32' height='32' rx='6'/><text x='16' y='22' text-anchor='middle' fill='white' font-size='14' font-family='sans-serif'>K</text></svg>">
 </head>
-<body>
+<body data-theme="climat-x">
   <div class="load-bar" id="load-bar" aria-hidden="true"></div>
   <div id="file-banner">
-    <strong>Ouvrez ce dashboard via le serveur ARD</strong>
+    <strong>Ouvrez Climat-X via le serveur local</strong>
     (<code>python server/app.py</code> puis <code>http://localhost:8080/</code>) —
     les données passent par le cache plateforme, pas par chaque navigateur.
   </div>
+
+  <header class="app-header">
+    <div class="app-brand">
+      <div class="app-mark">CX</div>
+      <div>
+        <h1>Climat-X</h1>
+        <p>Plateforme climatique opérationnelle · Kaolack</p>
+      </div>
+    </div>
+    <div class="app-header-meta">
+      <div>
+        <span>Territoire</span>
+        <strong>Région de Kaolack</strong>
+      </div>
+      <div>
+        <span>Période</span>
+        <strong id="top-period">—</strong>
+      </div>
+      <span class="header-status" id="top-status">En attente</span>
+      <label class="theme-control" for="theme-switch">
+        <span>Palette</span>
+        <select id="theme-switch" aria-label="Choisir la palette de l'application">
+          <option value="climat-x">Climat-X</option>
+          <option value="ocean-aride">Océan &amp; aridité</option>
+          <option value="laterite-sable">Latérite &amp; sable</option>
+          <option value="cramoisi-ardoise">Cramoisi &amp; ardoise</option>
+          <option value="violet-atmospherique">Violet atmosphérique</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <nav class="topnav" aria-label="Navigation principale">
+    <button type="button" data-main-view="map" class="on" onclick="showP('map')">Carte</button>
+    <button type="button" data-main-view="profile" onclick="showP('profile')">Profil climatique</button>
+    <button type="button" data-main-view="adapt" onclick="showP('adapt')">Extrêmes</button>
+    <button type="button" data-main-view="carbon" onclick="showP('carbon')">Carbone</button>
+    <button type="button" data-main-view="nasa" onclick="showP('nasa')">Actualisations</button>
+    <button type="button" data-main-view="src" onclick="showP('src')">Sources &amp; méthode</button>
+  </nav>
 
 <div class="overlay" id="overlay">
     <div class="spinner"></div>
@@ -458,7 +498,7 @@
   <script src="js/api.js?v=20261003c?v=20261003c"></script>
   <script src="js/charts.js?v=20261003c?v=20261003c"></script>
   <script src="lib/leaflet/leaflet.js"></script>
-  <script src="js/map.js?v=20261210commune2"></script>
-  <script src="js/app.js?v=20261210profile4"></script>
+  <script src="js/map.js?v=20261210commune3"></script>
+  <script src="js/app.js?v=20261210climatx1"></script>
 </body>
 </html>

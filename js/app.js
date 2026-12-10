@@ -12,9 +12,15 @@
 
   function setStatus(text, cls) {
     var el = $('api-status');
-    if (!el) return;
-    el.textContent = text;
-    el.className = 'status' + (cls ? ' ' + cls : '');
+    if (el) {
+      el.textContent = text;
+      el.className = 'status' + (cls ? ' ' + cls : '');
+    }
+    var top = $('top-status');
+    if (top) {
+      top.textContent = text;
+      top.className = 'header-status' + (cls ? ' ' + cls : '');
+    }
   }
 
   function showLoad(on, msg) {
@@ -445,13 +451,16 @@
 
 
   function updateUI(pt, p, period, extremes, annual) {
-    $('title').textContent = 'Climat — ' + pt.name;
+    $('title').textContent = 'Climat-X — ' + pt.name;
     $('subtitle').textContent = 'Période d’analyse : ' + period.start_date + ' → ' + period.end_date;
     $('level-pill').textContent = 'Niveau : ' + pt.level;
     $('m-coord').textContent = Number(pt.lat).toFixed(3) + ' N, ' + Math.abs(Number(pt.lon)).toFixed(3) + ' W';
     $('m-period').textContent = period.start_date + ' → ' + period.end_date;
     if ($('period-banner-value')) {
       $('period-banner-value').textContent = period.start_date + '  →  ' + period.end_date;
+    }
+    if ($('top-period')) {
+      $('top-period').textContent = period.start_date.slice(0, 4) + '–' + period.end_date.slice(0, 4);
     }
     if ($('period-banner-years') && period.start_date && period.end_date) {
       try {
@@ -1144,6 +1153,16 @@
     document.querySelectorAll('.nav button').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-p') === id);
     });
+    var mainView = id;
+    if (['syn', 'clim', 'temp', 'prec', 'tbl', 'ann', 'profile'].indexOf(id) !== -1) mainView = 'profile';
+    if (['nasa', 'fc', 'proj'].indexOf(id) !== -1) mainView = 'nasa';
+    if (['adapt'].indexOf(id) !== -1) mainView = 'adapt';
+    if (['carbon'].indexOf(id) !== -1) mainView = 'carbon';
+    if (['src'].indexOf(id) !== -1) mainView = 'src';
+    if (['map'].indexOf(id) !== -1) mainView = 'map';
+    document.querySelectorAll('.topnav button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-main-view') === mainView);
+    });
     var panel = $('p-' + id);
     if (panel) {
       panel.classList.add('on');
@@ -1200,6 +1219,35 @@
   };
 
   document.addEventListener('DOMContentLoaded', function () {
+    var themeSwitch = $('theme-switch');
+    var savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem('climat-x-theme');
+    } catch (e) {}
+
+    function applyTheme(theme) {
+      var allowed = ['climat-x', 'ocean-aride', 'laterite-sable', 'cramoisi-ardoise', 'violet-atmospherique'];
+      var selected = allowed.indexOf(theme) !== -1 ? theme : 'climat-x';
+      document.body.setAttribute('data-theme', selected);
+      if (themeSwitch) themeSwitch.value = selected;
+      try {
+        localStorage.setItem('climat-x-theme', selected);
+      } catch (e) {}
+      setTimeout(function () {
+        if (CH && CH.resizeAll) CH.resizeAll();
+        window.dispatchEvent(new Event('resize'));
+      }, 40);
+    }
+
+    if (themeSwitch) {
+      applyTheme(savedTheme || 'climat-x');
+      themeSwitch.addEventListener('change', function () {
+        applyTheme(themeSwitch.value);
+      });
+    } else {
+      applyTheme(savedTheme || 'climat-x');
+    }
+
     buildUnifiedProfile();
     if (location.protocol === 'file:') {
       var b = $('file-banner');

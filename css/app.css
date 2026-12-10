@@ -893,6 +893,7 @@ th { font-size: 12px; }
   --sem-amber: #c28a35;
   --header-bg: #10251f;
   --header-text: #eff7f3;
+  --bg-detail: rgba(22, 133, 107, 0.055);
 }
 
 [data-theme="ocean-aride"] {
@@ -911,6 +912,7 @@ th { font-size: 12px; }
   --sem-amber: #db9941;
   --header-bg: #07111d;
   --header-text: #e5e5df;
+  --bg-detail: rgba(57, 68, 77, 0.065);
 }
 
 [data-theme="laterite-sable"] {
@@ -929,6 +931,7 @@ th { font-size: 12px; }
   --sem-amber: #dcab6b;
   --header-bg: #222b31;
   --header-text: #faf7f2;
+  --bg-detail: rgba(119, 78, 36, 0.055);
 }
 
 [data-theme="cramoisi-ardoise"] {
@@ -947,6 +950,7 @@ th { font-size: 12px; }
   --sem-amber: #c28a35;
   --header-bg: #0f0f0f;
   --header-text: #ffffff;
+  --bg-detail: rgba(85, 102, 110, 0.07);
 }
 
 [data-theme="violet-atmospherique"] {
@@ -965,6 +969,7 @@ th { font-size: 12px; }
   --sem-amber: #dcab6b;
   --header-bg: #0f0f0f;
   --header-text: #e9ecef;
+  --bg-detail: rgba(233, 236, 239, 0.035);
 }
 
 :root {
@@ -984,7 +989,11 @@ th { font-size: 12px; }
 }
 
 body {
-  background: var(--bg-main);
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--bg-detail) 1px, transparent 1.2px);
+  background-size: 28px 28px;
+  background-position: 0 0;
   color: var(--text-main);
 }
 .app-header {

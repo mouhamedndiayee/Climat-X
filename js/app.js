@@ -960,7 +960,7 @@
     },
     map: {
       title: 'Carte climatique',
-      purpose: 'Données communales de Kaolack actuellement disponibles. L’extension aux autres territoires du Sénégal est prévue.'
+      purpose: 'Données communales de Kaolack actuellement disponibles. L’extension aux autres territoires du Sénégal est prévue.',
       source: 'Données territoriales', sourceStyle: 'abc'
     },
     adapt: {
